@@ -4,9 +4,57 @@ import ScrollStack, { ScrollStackItem } from './components/ScrollStack';
 import ScrollReveal from './components/ScrollReveal/ScrollReveal';
 import VariableProximity from './VariableProximity';
 import { ReactSketchCanvas } from 'react-sketch-canvas';
+import FinancialPlan from './components/FinancialPlan';
 
 const App = () => {
   const containerRef = React.useRef(null);
+  const [currentPath, setCurrentPath] = React.useState(window.location.hash || '#/');
+
+  React.useEffect(() => {
+    const handleHashChange = () => {
+      setCurrentPath(window.location.hash || '#/');
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  if (currentPath === '#/plan-financiero') {
+    return (
+      <div className="min-h-screen bg-[#09090b] text-white selection:bg-emerald-600/40 pb-24 relative" ref={containerRef}>
+        <SplashCursor />
+        <div className="relative z-10 w-full max-w-[95vw] mx-auto px-4 py-8 md:py-12">
+          {/* Header */}
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12 bg-[#121214]/80 backdrop-blur-md p-6 md:p-8 rounded-[30px] border border-white/10 shadow-2xl">
+            <div>
+              <div className="flex items-center gap-3 mb-2">
+                <a href="#/" className="text-white/60 hover:text-white transition-colors text-xs font-black uppercase tracking-widest flex items-center gap-1.5 font-sans">
+                  ← Volver al Inicio
+                </a>
+                <span className="text-white/20">|</span>
+                <span className="text-emerald-400 text-xs font-black uppercase tracking-widest font-sans">Plan Financiero 2025</span>
+              </div>
+              <h1 className="text-3xl md:text-5xl font-black uppercase text-white tracking-tight leading-none">
+                whatdoidraw? <span className="text-emerald-500">Plan Financiero</span>
+              </h1>
+            </div>
+            <a 
+              href="#/"
+              className="bg-zinc-800 hover:bg-zinc-700 text-white border border-white/10 px-6 py-3.5 rounded-full font-sans text-xs font-black tracking-widest uppercase hover:scale-105 transition-all shadow-lg"
+            >
+              Volver al Documento
+            </a>
+          </div>
+
+          {/* Financial Plan View */}
+          <div className="bg-[#121214]/60 backdrop-blur-md rounded-[40px] border border-white/10 p-6 md:p-10 shadow-2xl">
+            <FinancialPlan />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-paper selection:bg-ultramarine/40 pb-20 relative" ref={containerRef}>
       <SplashCursor />
@@ -22,10 +70,19 @@ const App = () => {
             <a href="#doc-modelo" className="hover:text-ultramarine transition-colors">Modelo</a>
             <a href="#doc-financiacion" className="hover:text-ultramarine transition-colors">Financiación</a>
             <a href="#doc-viabilidad" className="hover:text-ultramarine transition-colors">Viabilidad</a>
+            <a href="#doc-plan-financiero" className="hover:text-ultramarine transition-colors">Presupuesto y Viabilidad</a>
           </div>
-          <a href="#doc-descripcion" className="bg-ultramarine text-white px-6 py-3 rounded-full font-sans text-xs font-black tracking-widest uppercase hover:scale-105 transition-transform">
-            Ver doc
-          </a>
+          <div className="flex gap-4 items-center">
+            <a 
+              href="#/plan-financiero" 
+              className="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 rounded-full font-sans text-[11px] font-black tracking-widest uppercase hover:scale-105 transition-all flex items-center gap-2 shadow-lg shadow-emerald-600/20 border border-emerald-500/30"
+            >
+              Ver Financiación 📊
+            </a>
+            <a href="#doc-descripcion" className="bg-ultramarine text-white px-5 py-3 rounded-full font-sans text-[11px] font-black tracking-widest uppercase hover:scale-105 transition-transform">
+              Ver doc
+            </a>
+          </div>
         </nav>
 
         {/* Hero Section */}
@@ -399,6 +456,30 @@ const App = () => {
                       <h3 className="text-xl font-bold uppercase tracking-widest text-[#3B82F6] mb-4 border-b border-white/5 pb-3">3. Publicidad Nativa y Patrocinios</h3>
                       <p className="text-lg leading-relaxed text-white/70 mb-3">En lugar de banners molestos, podrían integrarse patrocinios mediante prompts o bocetos patrocinados. Por ejemplo, una marca publica un prompt oficial y la aplicación impulsa esa publicación.</p>
                       <p className="text-lg leading-relaxed text-white/70">También se podrían crear categorías en el área de "descubrimiento" patrocinadas por escuelas de arte o tiendas de materiales.</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Plan Financiero */}
+                <div id="doc-plan-financiero" className="space-y-6 scroll-mt-28">
+                  <div className="flex items-start gap-6">
+                    <span className="text-[120px] font-black text-white/5 leading-none select-none shrink-0">07</span>
+                    <div className="pt-6 w-full">
+                      {/* Premium Teaser Card */}
+                      <div className="bg-[#18181b]/60 backdrop-blur-md rounded-[35px] border border-white/10 p-8 md:p-10 flex flex-col md:flex-row justify-between items-center gap-8 shadow-2xl relative overflow-hidden group">
+                        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-[100px] -mr-20 -mt-20 pointer-events-none"></div>
+                        <div className="text-left relative z-10 flex-1">
+                          <h3 className="text-2xl md:text-3xl font-black uppercase text-white tracking-tight">Presupuesto y Viabilidad</h3>
+                        </div>
+                        <div className="relative z-10 shrink-0">
+                          <a 
+                            href="#/plan-financiero" 
+                            className="bg-emerald-600 hover:bg-emerald-500 text-white px-8 py-4.5 rounded-full font-sans text-xs font-black tracking-widest uppercase hover:scale-110 transition-all whitespace-nowrap shadow-xl shadow-emerald-600/30 flex items-center gap-3 border border-emerald-500/40"
+                          >
+                            Ver Plan Completo ↗
+                          </a>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
